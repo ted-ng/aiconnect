@@ -33,8 +33,11 @@ curl -i 'https://example.com/index.php?rest_route=/aiconnect/v1/mcp' \
   --data '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-Look for HTTP 200 and the `search_posts` and `get_post` tools under `result.tools`. If the POST returns 404, check
-that AI Connect is active under **Plugins** and that you copied the whole URL, including any query string.
+Look for HTTP 200 with `search_posts` and `get_post` under `result.tools` in the JSON response.
+
+- If you get **HTTP 200 with HTML**, copy the full `mcp` URL and try again. With plain permalinks, omitting
+  `?rest_route=/aiconnect/v1/mcp` from the example URL can return the homepage.
+- If you get **HTTP 404**, check that AI Connect is active under **Plugins** and that the route matches the `mcp` URL.
 
 ## Build
 
